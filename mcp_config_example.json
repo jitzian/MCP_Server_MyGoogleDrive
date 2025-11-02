@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "google-drive-server": {
+      "url": "http://localhost:3002/sse",
+      "transport": "sse",
+      "description": "Custom MCP server for Google Drive file operations"
+    }
+  }
+}
+

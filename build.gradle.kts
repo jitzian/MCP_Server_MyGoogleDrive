@@ -16,6 +16,9 @@ java {
 
 kotlin {
     jvmToolchain(21)
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
+    }
 }
 
 repositories {
@@ -48,6 +51,21 @@ dependencies {
     implementation("com.google.api-client:google-api-client:$googleApiVersion")
     implementation("com.google.apis:google-api-services-drive:$googleDriveVersion")
     implementation("com.google.auth:google-auth-library-oauth2-http:1.22.0")
+
+    // File content reading - Apache Tika for various file formats
+    implementation("org.apache.tika:tika-core:2.9.1")
+    implementation("org.apache.tika:tika-parsers-standard-package:2.9.1")
+
+    // Image processing
+    implementation("org.apache.commons:commons-imaging:1.0.0-alpha5")
+
+    // PDF processing
+    implementation("org.apache.pdfbox:pdfbox:3.0.1")
+
+    // Document processing (for DOC/DOCX)
+    implementation("org.apache.poi:poi:5.2.4")
+    implementation("org.apache.poi:poi-ooxml:5.2.4")
+    implementation("org.apache.poi:poi-scratchpad:5.2.4")
 
     // Logging
     implementation("ch.qos.logback:logback-classic:1.4.14")

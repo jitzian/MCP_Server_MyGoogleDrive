@@ -1,62 +1,47 @@
 # Gradle
 .gradle/
 build/
-!gradle/wrapper/gradle-wrapper.jar
-!**/src/main/**/build/
-!**/src/test/**/build/
+gradle-app.setting
+!gradle-wrapper.jar
 
-# IntelliJ IDEA
+# IDE
 .idea/
-*.iws
 *.iml
 *.ipr
-out/
-!**/src/main/**/out/
-!**/src/test/**/out/
+*.iws
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+server_test.log
+server.log
+
+# Credentials and secrets
+service-account.json
+*.p12
+*.pem
+*.key
+!**/src/main/resources/service-account.json
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.swp
+*.bak
 
 # Java/Kotlin
 *.class
 *.jar
-*.war
-*.ear
-*.nar
-hs_err_pid*
+!gradle-wrapper.jar
+out/
 
-# Logs
-*.log
-logs/
-
-# OS files
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
-
-# Credentials and secrets
-*.json
-*.p12
-*.pem
-client_secret*.json
-service-account*.json
-credentials/
-secrets/
-.env
-.env.local
-
-# Google Drive API tokens
-token.json
-tokens/
-
-# Temporary files
-*.tmp
-*.temp
-*.swp
-*.swo
-*~
-
-# Application specific
-config/local/
+# Local configuration
 local.properties
+
+# Test files
+test_*.sh
+test_*.py
