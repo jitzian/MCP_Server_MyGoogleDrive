@@ -42,6 +42,10 @@ out/
 # Local configuration
 local.properties
 
-# Test files
-test_*.sh
-test_*.py
+# Runtime files
+server.pid
+nohup.out
+
+# Generated test output (but keep the test scripts themselves)
+*_output.txt
+*_results.json
