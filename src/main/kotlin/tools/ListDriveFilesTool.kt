@@ -2,6 +2,8 @@ package org.jona.com.tools
 
 import com.google.api.services.drive.Drive
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.jetbrains.kotlinx.mcp.CallToolRequest
 import org.jetbrains.kotlinx.mcp.CallToolResult
 import org.jetbrains.kotlinx.mcp.TextContent
@@ -11,8 +13,24 @@ object ListDriveFilesTool {
 
     fun execute(driveService: Drive, request: CallToolRequest): CallToolResult {
         return try {
-            // Call our Google Drive service
+            // Extract optional folderId parameter from request
+            val folderId = try {
+                request.arguments.jsonObject["folderId"]?.jsonPrimitive?.content
+            } catch (e: Exception) {
+                null
+            }
+            
+            // Build the query based on whether a folder is specified
+            val query = if (!folderId.isNullOrEmpty()) {
+                "'$folderId' in parents"
+            } else {
+                // List files in root if no folder specified
+                "'root' in parents"
+            }
+            
+            // Call our Google Drive service with the query
             val files = driveService.files().list()
+                .setQ(query)
                 .setFields("files(id, name, mimeType, size, modifiedTime)")
                 .execute()
                 .files

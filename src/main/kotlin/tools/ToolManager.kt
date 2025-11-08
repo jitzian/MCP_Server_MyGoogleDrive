@@ -11,9 +11,14 @@ object ToolManager {
         // Register list drive files tool
         server.addTool(
             name = "list_drive_files",
-            description = "Lists all files and folders from the root of the Google Drive with detailed information including file ID, name, MIME type, size, and modification time.",
+            description = "Lists all files and folders from Google Drive with detailed information including file ID, name, MIME type, size, and modification time. If folderId is provided, lists files in that folder; otherwise lists files in the root folder.",
             inputSchema = Tool.Input(
-                properties = JsonObject(emptyMap())
+                properties = JsonObject(mapOf(
+                    "folderId" to JsonObject(mapOf(
+                        "type" to JsonPrimitive("string"),
+                        "description" to JsonPrimitive("Optional Google Drive folder ID. If provided, lists files in this folder. If omitted, lists files in the root folder.")
+                    ))
+                ))
             )
         ) { request ->
             ListDriveFilesTool.execute(driveService, request)

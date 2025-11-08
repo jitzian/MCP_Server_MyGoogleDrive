@@ -10,11 +10,13 @@ import org.jetbrains.kotlinx.mcp.server.ServerOptions
 import org.jona.com.constants.GlobalConstants
 import org.jona.com.tools.ToolManager
 
-
 fun main() {
     try {
+        println("Initializing Google Drive MCP Server...")
+        
         // 1. Initialize our authenticated Google Drive service
         val driveService = GoogleDriveService.getDriveService()
+        println("✓ Google Drive service initialized")
 
         // 2. Configure the MCP Server with proper capabilities
         val server = Server(
@@ -28,14 +30,16 @@ fun main() {
                 )
             )
         )
+        println("✓ MCP server configured")
 
         // 3. Register all tools using ToolManager
         ToolManager.registerTools(server, driveService)
+        println("✓ Tools registered: list_drive_files, read_file_content")
 
         // 4. Start the Ktor server with MCP
-        println("Starting MCP Google Drive Server...")
-        println("Available tools: list_drive_files, read_file_content")
-        println("Server will be available at http://localhost:${GlobalConstants.PORT}/sse")
+        println("\nStarting MCP Google Drive Server...")
+        println("Server will be available at http://${GlobalConstants.HOST}:${GlobalConstants.PORT}/sse")
+        println("Waiting for client connections...")
 
         embeddedServer(
             CIO,
@@ -47,7 +51,8 @@ fun main() {
             }
         }.start(wait = true)
     } catch (e: Exception) {
-        println("Error starting server: ${e.message}")
+        System.err.println("Error starting server: ${e.message}")
         e.printStackTrace()
+        throw e
     }
 }
