@@ -34,7 +34,7 @@ fun main() {
 
         // 3. Register all tools using ToolManager
         ToolManager.registerTools(server, driveService)
-        println("✓ Tools registered: list_drive_files, read_file_content")
+        println("✓ Tools registered: list_drive_files, list_shared_files, read_file_content, export_file")
 
         // 4. Start the Ktor server with MCP
         println("\nStarting MCP Google Drive Server...")

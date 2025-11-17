@@ -50,5 +50,21 @@ object ToolManager {
         ) { request ->
             ReadFileContentTool.execute(driveService, request)
         }
+
+        // Register export file tool
+        server.addTool(
+            name = "export_file",
+            description = "Exports and converts Google Drive files to different formats. Converts DOCX files to TXT (saved in exported_files/txt/ folder) and Excel files (XLSX/XLS) to CSV (saved in exported_files/csv/ folder). Each Excel sheet is exported as a separate CSV file. Returns the file path where the converted file was saved.",
+            inputSchema = Tool.Input(
+                properties = JsonObject(mapOf(
+                    "fileId" to JsonObject(mapOf(
+                        "type" to JsonPrimitive("string"),
+                        "description" to JsonPrimitive("The Google Drive file ID to export and convert")
+                    ))
+                ))
+            )
+        ) { request ->
+            ExportFileTool.execute(driveService, request)
+        }
     }
 }
