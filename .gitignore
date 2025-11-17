@@ -48,4 +48,3 @@ nohup.out
 
 # Generated test output (but keep the test scripts themselves)
 *_output.txt
-*_results.json
